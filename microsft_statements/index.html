@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Lost & Found</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #00ffcc;
+      text-shadow: 0 0 10px #00ffcc;
+    }
+    .form-container, .items-container {
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #222;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,255,204,0.3);
+    }
+    input, textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    input, textarea {
+      background: #333;
+      color: #fff;
+    }
+    button {
+      background: #00ffcc;
+      color: #111;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00ffaa;
+      transform: scale(1.05);
+    }
+    .item-card {
+      background: #333;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .item-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 12px rgba(0,255,204,0.5);
+    }
+    .item-image {
+      max-width: 100%;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .search-bar {
+      margin: 20px auto;
+      max-width: 700px;
+    }
+    body {
+body {
+  background: url('/attachments/Yr1g4KSHeZvngf2UMMy8N.jpeg') no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+  margin: 0;
+  padding: 20px;
+
+  /* Enhancement filters */
+  filter: contrast(1.2) brightness(1.1) saturate(1.2);
+}
+.form-container, .items-container {
+  background: rgba(0, 0, 0, 0.7); /* semi-transparent overlay */
+  box-shadow: 0 0 15px rgba(0,255,204,0.3);
+}
+  </style>
+</head>
+<body>
+  <h1>Campus Lost & Found</h1>
+
+  <div class="form-container">
+    <h2>Report an Item</h2>
+    <input type="text" id="itemName" placeholder="Item Name">
+    <textarea id="itemDesc" placeholder="Description"></textarea>
+    <input type="text" id="itemLocation" placeholder="Location">
+    <input type="file" id="itemImage" accept="image/*">
+    <button onclick="addItem()">Submit</button>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search items..." onkeyup="searchItems()">
+  </div>
+
+  <div class="items-container">
+    <h2>Reported Items</h2>
+    <div id="itemsList"></div>
+  </div>
+
+  <script>
+    const items = [];
+
+    function addItem() {
+      const name = document.getElementById('itemName').value;
+      const desc = document.getElementById('itemDesc').value;
+      const loc = document.getElementById('itemLocation').value;
+      const imageFile = document.getElementById('itemImage').files[0];
+
+      if(name && desc && loc) {
+        if(imageFile) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            items.push({ name, desc, loc, image: e.target.result });
+            displayItems(items);
+          };
+          reader.readAsDataURL(imageFile);
+        } else {
+          items.push({ name, desc, loc, image: null });
+          displayItems(items);
+        }
+      }
+    }
+
+    function displayItems(listItems) {
+      const list = document.getElementById('itemsList');
+      list.innerHTML = '';
+      listItems.forEach((item) => {
+        list.innerHTML += `
+          <div class="item-card">
+            ${item.image ? `<img src="${item.image}" class="item-image">` : ""}
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <p><strong>Location:</strong> ${item.loc}</p>
+          </div>
+        `;
+      });
+    }
+
+    function searchItems() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = items.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        item.desc.toLowerCase().includes(query) ||
+        item.loc.toLowerCase().includes(query)
+      );
+      displayItems(filtered); // ✅ now correctly shows filtered results
+    }
+  </script>
+</body>
+</html>
